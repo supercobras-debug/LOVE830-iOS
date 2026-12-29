@@ -1,0 +1,16 @@
+name: LOVE830 iOS
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          command -v xcodegen || brew install xcodegen
+          unzip -q LOVE830-iOS-v4.zip
+          cd Love830
+          xcodegen generate
+          xcodebuild -project Love830.xcodeproj -scheme Love830 -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
